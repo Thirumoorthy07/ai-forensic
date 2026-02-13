@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Orange Color System */
+    --orange-primary: 25 95% 53%;        /* #F97316 */
+    --orange-dark: 17 88% 48%;           /* #EA580C */
+    --orange-light: 32 95% 73%;          /* #FDBA74 */
+    --orange-soft: 33 100% 96%;          /* #FFF7ED */
+
+    /* Base Colors */
+    --white: 0 0% 100%;
+    --black-text: 0 0% 7%;
+
+    --background: 0 0% 100%;             /* Pure white */
+    --foreground: 0 0% 7%;               /* Near black for text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 25 95% 53%;               /* Orange primary */
+    --primary-foreground: 0 0% 100%;
+
+    --primary-soft: 32 95% 73%;          /* Orange light */
+
+    --secondary: 33 100% 96%;            /* Orange soft */
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 210 15% 95%;
+    --muted-foreground: 215 16% 47%;     /* Darker gray instead of pure black */
+
+    --accent: 25 95% 53%;                /* Orange */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 7%;
+
+    --warning: 32 95% 73%;
+    --warning-foreground: 0 0% 7%;
+
+    --border: 32 95% 90%;                /* Light orange border */
+    --input: 214 20% 90%;
+    --ring: 25 95% 53%;                  /* Orange ring */
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 25 95% 53%;       /* Orange */
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 33 100% 96%;       /* Orange soft */
+    --sidebar-accent-foreground: 17 88% 48%; /* Orange dark */
+    --sidebar-border: 32 95% 90%;
+    --sidebar-ring: 25 95% 53%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 210 40% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 32 95% 73%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    color: hsl(var(--orange-dark));
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, hsl(var(--orange-dark)) 0%, hsl(var(--orange-primary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  p {
+    font-weight: 400;
+  }
+  strong, b {
+    font-weight: 600;
+  }
+  label {
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Orange-dominant button styles */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-[hsl(var(--orange-dark))] transition-all duration-200 font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:scale-[1.02];
+  }
+  
+  /* Feature card hover effect */
+  .feature-card {
+    @apply border-2 border-[hsl(var(--orange-light))] transition-all duration-300;
+  }
+  
+  .feature-card:hover {
+    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.25);
+    transform: translateY(-2px);
+    border-color: hsl(var(--orange-primary));
+  }
+  
+  /* Upload zone with orange accent */
+  .upload-zone {
+    background: linear-gradient(180deg, hsl(var(--orange-soft)) 0%, hsl(var(--white)) 100%);
+    @apply border-2 border-dashed border-primary;
+  }
+  
+  /* Section with orange tint */
+  .section-tinted {
+    background: linear-gradient(135deg, hsl(var(--orange-soft)) 0%, hsl(var(--white)) 100%);
+  }
+  
+  /* Bold headings */
+  .heading-hero {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, hsl(var(--orange-dark)) 0%, hsl(var(--orange-primary)) 50%, hsl(var(--orange-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  
+  .heading-section {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: hsl(var(--orange-dark));
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Upload loader animation */
+  .upload-loader {
+    width: 64px;
+    height: 64px;
+    position: relative;
+    background: #FFF;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .upload-loader:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 40px;
+    transform: rotate(45deg) translate(30%, 40%);
+    background: #ff9371;
+    box-shadow: 32px -34px 0 5px #ff3d00;
+    animation: slide 2s infinite ease-in-out alternate;
+  }
+
+  .upload-loader:after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ff3d00;
+    transform: rotate(0deg);
+    transform-origin: 35px 145px;
+    animation: rotate 2s infinite ease-in-out;
+  }
+
+  @keyframes slide {
+    0%, 100% {
+      bottom: -35px
+    }
+
+    25%, 75% {
+      bottom: -2px
+    }
+
+    20%, 80% {
+      bottom: 2px
+    }
+  }
+
+  @keyframes rotate {
+    0% {
+      transform: rotate(-15deg)
+    }
+
+    25%, 75% {
+      transform: rotate(0deg)
+    }
+
+    100% {
+      transform: rotate(25deg)
+    }
+  }
+  
+  /* Grid background pattern */
+  .grid-wrapper {
+    min-height: 100%;
+    width: 100%;
+    position: relative;
+    background-color: #f8fafc;
+  }
+
+  .grid-background {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 0;
+    background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 20px 30px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 60%,
+      transparent 100%
+    );
+  }
+}
+
